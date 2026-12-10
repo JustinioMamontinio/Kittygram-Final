@@ -7,7 +7,7 @@ on:
 
 jobs:
   backend-tests:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-22.04
     steps:
       - uses: actions/checkout@v3
       - name: Set up Python
@@ -25,7 +25,7 @@ jobs:
         run: python backend/manage.py test backend/
 
   frontend-tests:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-22.04
     steps:
       - uses: actions/checkout@v3
       - name: Set up NodeJS
@@ -38,7 +38,7 @@ jobs:
         run: cd frontend/ && npm test
 
   build-and-push:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-22.04
     needs: [backend-tests, frontend-tests]
     steps:
       - name: Check out the repo
@@ -76,7 +76,7 @@ jobs:
 
   # 4. Уведомление в Telegram
   send-message:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-22.04
     needs: build-and-push
     steps:
       - name: Send message to Telegram
